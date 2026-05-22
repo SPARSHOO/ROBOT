@@ -218,3 +218,29 @@ small {
         padding: 22px;
     }
 }
+
+/* New styles to approximate jaipurhospital.in layout */
+.navbar {
+    background: linear-gradient(90deg, rgba(15,23,42,0.6), rgba(2,6,23,0.4));
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+.navbar-inner { display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+.logo { font-weight:800; font-size:1.25rem; color:var(--accent-strong); }
+.nav-links { display:flex; gap:18px; align-items:center; }
+.nav-links a { color:var(--text-mid); text-decoration:none; padding:8px 10px; border-radius:8px; }
+.nav-links a:hover { background: rgba(255,255,255,0.03); color:var(--text); }
+
+.hero-banner { display:block; padding:32px; background: linear-gradient(180deg, rgba(79,155,255,0.06), rgba(118,226,255,0.03)); }
+.hero-banner h1 { margin:0; font-size:clamp(1.6rem, 3.2vw, 2.4rem); }
+.lead { color:var(--text-mid); margin-top:8px; }
+
+.service-card { padding:18px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); }
+
+.footer { margin-top:28px; border-radius:12px; padding:20px; }
+
+@media (max-width:900px) {
+    .nav-links { display:none; }
+}

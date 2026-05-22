@@ -3,56 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hospital PDF Intelligence</title>
+    <title>ROBOT — Hospital PDF Intelligence</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-<div class="page-shell">
-    <section class="hero">
-        <span class="status-badge">Hospital Data Reader</span>
-        <div>
-            <h1>Convert any PDF into smart hospital data instantly.</h1>
-            <p>Upload medical documents and retrieve patient details, diagnoses, admission info, doctor names, and more with a sleek AI-powered interface.</p>
+<header class="navbar">
+    <div class="page-shell navbar-inner">
+        <div class="logo">ROBOT</div>
+        <nav class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#how">How it works</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-shell">
+    <section class="hero-banner card">
+        <div style="display:flex; align-items:center; gap:28px;">
+            <div style="flex:1">
+                <h1>Smart hospital record extraction from any PDF</h1>
+                <p class="lead">Upload medical documents and automatically extract patient details, diagnosis, admission data and more — fast and accurate.</p>
+                <form method="post" enctype="multipart/form-data" style="margin-top:18px; display:flex; gap:12px; align-items:center;">
+                    <input id="pdf_file" name="pdf_file" type="file" accept="application/pdf" required>
+                    <input id="query" name="query" type="text" placeholder="Search keyword (optional)">
+                    <button type="submit">Upload</button>
+                </form>
+            </div>
+            <div style="width:360px">
+                <div class="card" style="padding:18px;">
+                    <strong>Quick Info</strong>
+                    <p style="margin:6px 0 0; color:var(--text-mid);">Extracts patient name, ID, DOB, diagnosis and more. Integrate into hospital workflows.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="grid-two">
-        <article class="card">
-            <h2 class="section-title">Upload PDF</h2>
-            <form method="post" enctype="multipart/form-data">
-                <div class="form-group">
-                    <label for="pdf_file">Choose hospital PDF</label>
-                    <input id="pdf_file" name="pdf_file" type="file" accept="application/pdf" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="query">Search keyword</label>
-                    <input id="query" name="query" type="text" placeholder="E.g. Diagnosis, Prescription, Doctor">
-                    <small>Optional: search within the extracted PDF text.</small>
-                </div>
-
-                <button type="submit">Upload and Extract</button>
-            </form>
-        </article>
-
-        <aside class="card">
-            <h2 class="section-title">How it works</h2>
-            <p>Simply upload your hospital PDF file. The app extracts text, detects key medical fields, and allows keyword search across the document.</p>
-            <div class="field-card">
-                <strong>What it extracts</strong>
-                <p>Patient Name, ID, DOB, Age, Gender, Admission Date, Diagnosis, Doctor, and more.</p>
+    <section id="services" class="card" style="margin-top:20px;">
+        <h2 class="section-title">Our Services</h2>
+        <div class="data-grid">
+            <div class="service-card">
+                <strong>PDF Extraction</strong>
+                <p>Reliable text extraction from scanned and digital PDFs.</p>
             </div>
-            <div class="field-card">
-                <strong>Why it's useful</strong>
-                <p>Perfect for hospital records, clinic workflows, admin dashboards, and medical document automation.</p>
+            <div class="service-card">
+                <strong>Patient Data Parsing</strong>
+                <p>Detects common hospital fields and formats them for records.</p>
             </div>
-        </aside>
+            <div class="service-card">
+                <strong>Keyword Search</strong>
+                <p>Search across extracted text for quick insights.</p>
+            </div>
+            <div class="service-card">
+                <strong>Integration</strong>
+                <p>Save parsed records to databases or export for EHR systems.</p>
+            </div>
+        </div>
     </section>
 
-    {% if parsed_data %}
-        <section class="card">
-            <h2 class="section-title">Parsed Hospital Data</h2>
-            <div class="data-grid">
+    <section id="how" class="card" style="margin-top:20px;">
+        <h2 class="section-title">How it works</h2>
+        <p>Upload a PDF, the system extracts text, parses key fields using regex rules and returns structured data as shown below.</p>
+        {% if parsed_data %}
+            <div class="data-grid" style="margin-top:12px;">
                 {% for key, value in parsed_data.items() %}
                     <div class="field-card">
                         <strong>{{ key }}</strong>
@@ -60,11 +73,11 @@
                     </div>
                 {% endfor %}
             </div>
-        </section>
-    {% endif %}
+        {% endif %}
+    </section>
 
     {% if query_results %}
-        <section class="card">
+        <section class="card" style="margin-top:20px;">
             <h2 class="section-title">Search Results for "{{ query }}"</h2>
             {% for result in query_results %}
                 <div class="search-result">{{ result }}</div>
@@ -73,13 +86,23 @@
     {% endif %}
 
     {% if extracted_text %}
-        <section class="card">
+        <section id="contact" class="card" style="margin-top:20px;">
             <h2 class="section-title">Extracted PDF Text</h2>
             <div class="code-block">
                 <pre>{{ extracted_text }}</pre>
             </div>
         </section>
     {% endif %}
-</div>
-</body>
+</main>
+
+<footer class="card footer">
+    <div class="page-shell" style="display:flex; justify-content:space-between; align-items:center; gap:20px;">
+        <div>
+            <strong>ROBOT</strong>
+            <div style="color:var(--text-mid); margin-top:6px;">Hospital PDF extraction — built for clinics and hospitals.</div>
+        </div>
+        <div style="color:var(--text-mid);">© {{ "now"|date("%Y") }} ROBOT</div>
+    </div>
+</footer>
+
 </html>
