@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital PDF Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+    <section class="hero">
+        <span class="status-badge">Hospital Data Reader</span>
+        <div>
+            <h1>Convert any PDF into smart hospital data instantly.</h1>
+            <p>Upload medical documents and retrieve patient details, diagnoses, admission info, doctor names, and more with a sleek AI-powered interface.</p>
+        </div>
+    </section>
+
+    <section class="grid-two">
+        <article class="card">
+            <h2 class="section-title">Upload PDF</h2>
+            <form method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="pdf_file">Choose hospital PDF</label>
+                    <input id="pdf_file" name="pdf_file" type="file" accept="application/pdf" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="query">Search keyword</label>
+                    <input id="query" name="query" type="text" placeholder="E.g. Diagnosis, Prescription, Doctor">
+                    <small>Optional: search within the extracted PDF text.</small>
+                </div>
+
+                <button type="submit">Upload and Extract</button>
+            </form>
+        </article>
+
+        <aside class="card">
+            <h2 class="section-title">How it works</h2>
+            <p>Simply upload your hospital PDF file. The app extracts text, detects key medical fields, and allows keyword search across the document.</p>
+            <div class="field-card">
+                <strong>What it extracts</strong>
+                <p>Patient Name, ID, DOB, Age, Gender, Admission Date, Diagnosis, Doctor, and more.</p>
+            </div>
+            <div class="field-card">
+                <strong>Why it's useful</strong>
+                <p>Perfect for hospital records, clinic workflows, admin dashboards, and medical document automation.</p>
+            </div>
+        </aside>
+    </section>
+
+    {% if parsed_data %}
+        <section class="card">
+            <h2 class="section-title">Parsed Hospital Data</h2>
+            <div class="data-grid">
+                {% for key, value in parsed_data.items() %}
+                    <div class="field-card">
+                        <strong>{{ key }}</strong>
+                        <p>{{ value }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if query_results %}
+        <section class="card">
+            <h2 class="section-title">Search Results for "{{ query }}"</h2>
+            {% for result in query_results %}
+                <div class="search-result">{{ result }}</div>
+            {% endfor %}
+        </section>
+    {% endif %}
+
+    {% if extracted_text %}
+        <section class="card">
+            <h2 class="section-title">Extracted PDF Text</h2>
+            <div class="code-block">
+                <pre>{{ extracted_text }}</pre>
+            </div>
+        </section>
+    {% endif %}
+</div>
+</body>
+</html>

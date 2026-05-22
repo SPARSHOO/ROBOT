@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)https://web-sandbox.oaiusercontent.com/index.html? -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monarch — Health Dashboard (Demo)</title>
+  <link href="./css2" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff7f6;
+      --primary:#ff7b76;
+      --muted:#f6dede;
+      --card:#fff2f1;
+      --dark:#333;
+      --soft:#f4ecec;
+      --shadow: 0 8px 20px rgba(16,16,16,0.06);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#fff 0%, #fff7f6 100%);display:flex;align-items:center;justify-content:center;height:100vh}
+
+    /* mobile frame */
+    .device{width:380px;max-width:94vw;height:820px;border-radius:36px;background:var(--bg);box-shadow: 0 20px 60px rgba(0,0,0,0.12);overflow:hidden;border:1px solid rgba(0,0,0,0.04);display:flex;flex-direction:column}
+
+    header.appbar{padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+    header .logo{display:flex;align-items:center;gap:12px}
+    .butterfly{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--primary),#ffb4b0);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .app-title{font-weight:700;color:var(--dark)}
+
+    main.screen{padding:20px;overflow:auto;flex:1}
+
+    /* Login */
+    .login-center{display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(100% - 60px)}
+    .login-title{font-size:28px;font-weight:700;margin-bottom:6px}
+    .login-sub{color:#7b6f6f;margin-bottom:22px}
+    .form{width:100%}
+    .input{background:var(--soft);padding:14px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);margin-bottom:12px}
+    .btn{background:var(--primary);color:white;padding:14px;border-radius:12px;text-align:center;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+
+    /* Dashboard */
+    .header-large{font-size:22px;font-weight:700;margin-bottom:12px;color:var(--dark)}
+    .card{background:linear-gradient(180deg,var(--card),#fff);padding:16px;border-radius:18px;box-shadow:var(--shadow);margin-bottom:14px}
+    .metric-row{display:flex;align-items:center;justify-content:space-between}
+    .metric-big{font-size:20px;font-weight:800}
+    .small-muted{color:#7d6b6b;font-size:13px}
+
+    .analytics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .spark{height:50px;border-radius:10px;background:#fff;padding:8px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.03)}
+
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+    .service{background:var(--muted);padding:12px;border-radius:12px;text-align:center;font-weight:600;color:var(--dark);font-size:13px}
+
+    .doctor{display:flex;gap:12px;align-items:center}
+    .avatar{width:82px;height:82px;border-radius:50%;background:linear-gradient(135deg,#ffdede,#ffbcbc);display:flex;align-items:center;justify-content:center;font-weight:700;color:#7b3030}
+    .join-btn{background:var(--primary);padding:12px;border-radius:12px;color:white;text-align:center;font-weight:700;margin-top:10px}
+
+    /* bottom nav */
+    .bottom-nav{height:70px;background:transparent;display:flex;align-items:center;justify-content:space-around;padding:10px}
+    .nav-item{width:52px;height:52px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+
+    /* small helpers */
+    .muted{color:#7b6f6f}
+    .hide{display:none}
+
+    /* Responsive tweaks */
+    @media (max-width:420px){.device{height:94vh}}
+  </style>
+</head>
+<body>
+  <div class="device" role="application">
+    <header class="appbar">
+      <div class="logo"><div class="butterfly">M</div><div class="app-title">MONARCH</div></div>
+      <div class="muted"> </div>
+    </header>
+
+    <main class="screen">
+      <!-- Login Screen -->
+      <section id="login" class="login-screen hide">
+        <div class="login-center">
+          <h1 class="login-title">Welcome Back</h1>
+          <div class="login-sub">Sign in to view patient dashboard</div>
+
+          <div class="form" style="max-width:320px;width:100%">
+            <input id="email" class="input" placeholder="Email">
+            <input id="password" type="password" class="input" placeholder="Password">
+            <div id="loginBtn" class="btn">Login</div>
+          </div>
+
+          <small class="muted" style="margin-top:18px">Demo app — no real login required. Press Login.</small>
+        </div>
+      </section>
+
+      <!-- Dashboard Screen (hidden initially) -->
+      <section id="dashboard" class="">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="header-large">Patient Dashboard</div>
+            <div class="small-muted">Health Analytics</div>
+          </div>
+          <div style="font-weight:700;color:var(--primary)">Centralized Reports</div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="metric-row">
+            <div>
+              <div class="metric-big">❤️ 72 bpm</div>
+              <div class="small-muted">Resting heart rate</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small-muted">Glucose</div>
+              <div style="font-weight:700">125 mg/dL</div>
+              <div class="small-muted" style="font-size:12px">78 (last week)</div>
+            </div>
+          </div>
+
+          <div style="height:14px"></div>
+          <div class="analytics">
+            <div class="spark">Weight: 178 lbs</div>
+            <div class="spark">Steps: 6,240</div>
+            <div class="spark">Sleep: 7h 12m</div>
+            <div class="spark">BP: 120/78</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <div style="font-weight:700">Services</div>
+          <div class="small-muted">See all</div>
+        </div>
+
+        <div class="services-grid" style="margin-top:10px">
+          <div class="service">Cardiology</div>
+          <div class="service">Endocrinology</div>
+          <div class="service">Gynecology</div>
+          <div class="service">Telemedicine</div>
+          <div class="service">Pediatrics</div>
+          <div class="service">ICU Monitoring</div>
+        </div>
+
+        <div class="card" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center">
+          <div style="flex:1">
+            <div class="small-muted">Doctor Consultation</div>
+            <div style="height:8px"></div>
+            <div style="display:flex;align-items:center" class="doctor">
+              <div class="avatar">SL</div>
+              <div>
+                <div style="font-weight:800">Dr. Sarah Lee</div>
+                <div class="small-muted">Cardiologist</div>
+                <div style="margin-top:6px" class="small-muted">Apr 24, 2024 · 2:00 PM</div>
+              </div>
+            </div>
+          </div>
+          <div style="width:120px;margin-left:12px">
+            <div class="join-btn">Join Video Call</div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <div class="nav-item">🏠</div>
+      <div class="nav-item">🔍</div>
+      <div class="nav-item">➕</div>
+      <div class="nav-item">🔔</div>
+      <div class="nav-item">👤</div>
+    </nav>
+  </div>
+
+  <script>
+    // simple navigation between login and dashboard (client-only demo)
+    const loginBtn = document.getElementById('loginBtn');
+    const loginSection = document.getElementById('login');
+    const dashboardSection = document.getElementById('dashboard');
+
+    loginBtn.addEventListener('click', () => {
+      // for demo: accept any input and go to dashboard
+      loginSection.classList.add('hide');
+      dashboardSection.classList.remove('hide');
+    });
+
+    // Make enter key on password trigger login
+    document.getElementById('password').addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter') loginBtn.click();
+    });
+  </script>
+
+
+</body></html>
